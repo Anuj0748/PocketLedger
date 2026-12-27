@@ -1,0 +1,14 @@
+name: PocketLedger checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check SwiftData, budgets and offline rates
+        run: bash Tests/check.sh
+      - name: Build iOS simulator app
+        run: xcodebuild -project PocketLedger.xcodeproj -scheme PocketLedger -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO -quiet build
